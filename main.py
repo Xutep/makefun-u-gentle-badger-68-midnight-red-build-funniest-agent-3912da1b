@@ -23,6 +23,8 @@ def main() -> None:
         raise ValueError(
             "entry must be 1 to 180 characters, got %d" % len(text)
         )
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
